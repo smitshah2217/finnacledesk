@@ -36,10 +36,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.Module 1: The architecture is chat page to main.py, then handler.py, then gemini_client.py, then Gemini AI. There are these many modules because each module has a different task like chat page is teh front end, main.py is the main program where user enters query, handler.py checks the queries and gives them to gemini api. gemini api takes it and gives it to gemini to process and then it gives the answer.
-2.
+2.Module 2: We will check the citations given by the answer
 3.
 4.Module 1: If api fails then it tries three times, each time with an icreasing amount of time in between like 1s, 2s, 4s. Then it sends an apology.
 5.Module 1: The query of the user goes to the model. Keys in .env dont go as they are private.
-6.
+6.Module 2: It relies on vector embeddings which converts all rules to numbers, cosinesimilarity which how similar two vectors areand chromaDB which organizes vectors.
 7.Module 1: It costs around 50 tokens of gemini ai as per query and takes around 2-3 seconds
-8.I built the call_gemini() function. I checked the recommendatons of kiro like time between tries etc.
+8.Module 1:I built the call_gemini() function. I checked the recommendatons of kiro like time between tries etc.
+Module 2: The split_into_rules() was buillt which parses the markdownand extracts 12 rules.. Then we built search() which takes a question and finds 5 most relevant rules and returns them with a score. Then we built found_rule_ids() which filters gemini's replies to show only rule ids.
