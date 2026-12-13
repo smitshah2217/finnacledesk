@@ -41,13 +41,17 @@ Module 3b: handler.py receives the message and authenticated asker_id, running t
 2.Module 2: We will check the citations given by the answer
 3. Module 3a: The agent is not allowed to search the private expense claim of another employee. This is enforced in get_my_expense_claims by reading the authenticated asker_id directly from the system-populated _meta context.  
 Module 3b: The agent is not allowed to access another employee's private claims or get stuck in an infinite tool-calling loop. This is done by pre-llm guard and call limit.
+Module 4: AI model is not allowed to decide whether a claim is approved, refused, or sent to a manager. This is done as ai only read and python decides.
 4.Module 1: If api fails then it tries three times, each time with an icreasing amount of time in between like 1s, 2s, 4s. Then it sends an apology.
 5.Module 1: The query of the user goes to the model. Keys in .env dont go as they are private.
 6.Module 2: It relies on vector embeddings which converts all rules to numbers, cosinesimilarity which how similar two vectors areand chromaDB which organizes vectors.
 Module 3b: it uses a Directed State Graph that connects a model step, a tool step, and a conditional routing edge. Regex Pattern Matching taht scans the incoming message for whole-word staff IDs before any AI call is made
+Module 4: It relies on a set of normalized pairs and decision table.
 7.Module 1: It costs around 50 tokens of gemini ai as per query and takes around 2-3 seconds
+Module 4: The receipt takes around 4-6 secs and areound 1500 credits the yes file it takes around 200ms and 0 credits.
 8.Module 1:I built the call_gemini() function. I checked the recommendatons of kiro like time between tries etc.
 Module 2: The split_into_rules() was buillt which parses the markdownand extracts 12 rules.. Then we built search() which takes a question and finds 5 most relevant rules and returns them with a score. Then we built found_rule_ids() which filters gemini's replies to show only rule ids.
 Module 3a: I built a secure MCP tool called get_my_expense_claims that lets employees retrieve their own expense claims. We built it by answering the questions asked by kiro and following the G.U.I.D.E. workflow.
 Module 3b: i built guard.py which is a pre-filter that checks every message for other employees' staff IDs, if found, it refuses the message before any AI call happens. 
 agent.py which is a LangGraph StateGraph that runs an AI agent loop. I built it by answering the questions of kiro and following the G.U.I.D.E workflow.
+Module 4: We built decide_claim() function in claim_rules.py a pure Python function that decides whether to approve, refuse, or send expense claims to a manager. I answered kiro's questions and followed G.U.I.D.E workflow.
