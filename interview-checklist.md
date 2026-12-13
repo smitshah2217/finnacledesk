@@ -37,13 +37,17 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1: The architecture is chat page to main.py, then handler.py, then gemini_client.py, then Gemini AI. There are these many modules because each module has a different task like chat page is teh front end, main.py is the main program where user enters query, handler.py checks the queries and gives them to gemini api. gemini api takes it and gives it to gemini to process and then it gives the answer.
 Module 3a: handler.py receives the user's message with their asker ID.mcp_runtime.py opens a stdio connection to the tool server per request. Finnacle_mcp_server/server.py hosts the tools and reads asker_id directly from ctx.request_context.meta. There are theses many parts for securityisolation and clean decoupling.  
+Module 3b: handler.py receives the message and authenticated asker_id, running the guard first before opening an MCP session.guard.py checks the message in code for any staff ID other than the asker_id and returns an immediate refusal before any AI call happens. agent.py runs a StateGraph with a model step, a tool step and a routing edge that loops back to the model until it finishes or hits the MAX_AI_CALLS (4) limit.There are this many steps for clean deteminisitic safety and clean safety of execution vs routing.
 2.Module 2: We will check the citations given by the answer
-3.
+3. Module 3a: The agent is not allowed to search the private expense claim of another employee. This is enforced in get_my_expense_claims by reading the authenticated asker_id directly from the system-populated _meta context.  
+Module 3b: The agent is not allowed to access another employee's private claims or get stuck in an infinite tool-calling loop. This is done by pre-llm guard and call limit.
 4.Module 1: If api fails then it tries three times, each time with an icreasing amount of time in between like 1s, 2s, 4s. Then it sends an apology.
 5.Module 1: The query of the user goes to the model. Keys in .env dont go as they are private.
-Module 3a: The agent is not allowed to search the private expense claim of another employee. This is enforced in get_my_expense_claims by reading the authenticated asker_id directly from the system-populated _meta context.  
 6.Module 2: It relies on vector embeddings which converts all rules to numbers, cosinesimilarity which how similar two vectors areand chromaDB which organizes vectors.
+Module 3b: it uses a Directed State Graph that connects a model step, a tool step, and a conditional routing edge. Regex Pattern Matching taht scans the incoming message for whole-word staff IDs before any AI call is made
 7.Module 1: It costs around 50 tokens of gemini ai as per query and takes around 2-3 seconds
 8.Module 1:I built the call_gemini() function. I checked the recommendatons of kiro like time between tries etc.
 Module 2: The split_into_rules() was buillt which parses the markdownand extracts 12 rules.. Then we built search() which takes a question and finds 5 most relevant rules and returns them with a score. Then we built found_rule_ids() which filters gemini's replies to show only rule ids.
 Module 3a: I built a secure MCP tool called get_my_expense_claims that lets employees retrieve their own expense claims. We built it by answering the questions asked by kiro and following the G.U.I.D.E. workflow.
+Module 3b: i built guard.py which is a pre-filter that checks every message for other employees' staff IDs, if found, it refuses the message before any AI call happens. 
+agent.py which is a LangGraph StateGraph that runs an AI agent loop. I built it by answering the questions of kiro and following the G.U.I.D.E workflow.
